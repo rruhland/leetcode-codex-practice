@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LeetCode Codex Practice</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Prototype Workspace</p>
+          <h1>Practice LeetCode inside an AI-native coding room.</h1>
+          <p class="hero-text">
+            Import a problem, code in a focused session, and tune how much the
+            assistant helps so you can practice without losing the challenge.
+          </p>
+        </div>
+        <div class="hero-card">
+          <div class="hero-stat">
+            <span class="stat-label">Mode</span>
+            <strong>Guided Practice</strong>
+          </div>
+          <div class="hero-stat">
+            <span class="stat-label">Current Goal</span>
+            <strong>Fast prototype validation</strong>
+          </div>
+          <div class="hero-stat">
+            <span class="stat-label">Next Upgrade</span>
+            <strong>Real import + Monaco editor</strong>
+          </div>
+        </div>
+      </header>
+
+      <section class="import-panel card">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Step 1</p>
+            <h2>Import or paste a problem</h2>
+          </div>
+          <button id="loadSampleButton" class="ghost-button">Load sample</button>
+        </div>
+
+        <div class="import-grid">
+          <label class="field">
+            <span>Number, title, or URL</span>
+            <input
+              id="problemQuery"
+              type="text"
+              placeholder="e.g. 1, Two Sum, or a LeetCode URL"
+            />
+          </label>
+          <label class="field">
+            <span>Preferred language</span>
+            <select id="languageSelect">
+              <option value="javascript">JavaScript</option>
+              <option value="python">Python</option>
+              <option value="typescript">TypeScript</option>
+            </select>
+          </label>
+          <label class="field field-wide">
+            <span>Pasted problem text</span>
+            <textarea
+              id="problemPaste"
+              rows="5"
+              placeholder="Paste the full LeetCode prompt here if lookup fails or if you want a custom practice set."
+            ></textarea>
+          </label>
+        </div>
+
+        <div class="import-actions">
+          <button id="importButton" class="primary-button">Start practice session</button>
+          <p id="importStatus" class="status-text">
+            Ready when you are. The prototype will match known samples or create a custom pasted session.
+          </p>
+        </div>
+      </section>
+
+      <section class="workspace-grid">
+        <article class="card problem-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Step 2</p>
+              <h2 id="problemTitle">No problem loaded yet</h2>
+            </div>
+            <span id="problemBadge" class="badge neutral">Waiting</span>
+          </div>
+
+          <div class="problem-meta">
+            <span id="problemDifficulty" class="difficulty neutral">Select a problem to begin</span>
+            <span id="problemTags" class="tags">Tags will appear here</span>
+          </div>
+
+          <div id="problemDescription" class="problem-description">
+            <p>
+              This panel will show the normalized problem statement, examples,
+              constraints, and any starter notes after import.
+            </p>
+          </div>
+        </article>
+
+        <article class="card editor-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Step 3</p>
+              <h2>Workspace</h2>
+            </div>
+            <div class="editor-toolbar">
+              <button id="resetCodeButton" class="ghost-button">Reset code</button>
+              <button id="runTestsButton" class="primary-button">Run tests</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <span>Starter code / your solution</span>
+            <div class="editor-surface">
+              <div class="editor-surface-head">
+                <span id="editorModeBadge" class="pill">Fallback Editor</span>
+                <span id="editorStatus" class="editor-status">
+                  Monaco install pending. The app is using the built-in fallback editor for now.
+                </span>
+              </div>
+              <div id="editorHost" class="editor-host"></div>
+            </div>
+          </div>
+
+          <div class="test-workbench">
+            <div class="panel-heading compact-heading">
+              <div>
+                <span class="output-label">Custom test cases</span>
+                <h3>Build your own checks</h3>
+              </div>
+              <button id="addCustomTestButton" class="ghost-button">Add case</button>
+            </div>
+
+            <div class="custom-test-grid">
+              <label class="field">
+                <span>Label</span>
+                <input id="customTestLabel" type="text" placeholder="e.g. Edge case: empty input" />
+              </label>
+              <label class="field">
+                <span>Input</span>
+                <textarea id="customTestInput" rows="3" placeholder="e.g. nums = []"></textarea>
+              </label>
+              <label class="field">
+                <span>Expected</span>
+                <textarea id="customTestExpected" rows="3" placeholder="e.g. return []"></textarea>
+              </label>
+            </div>
+
+            <div id="customTestList" class="custom-test-list">
+              <div class="empty-state">No custom test cases yet. Add one to shape your own practice loop.</div>
+            </div>
+          </div>
+
+          <div class="output-grid">
+            <div class="output-card">
+              <span class="output-label">Test output</span>
+              <pre id="testOutput">No tests run yet.</pre>
+            </div>
+            <div class="output-card">
+              <span class="output-label">Session notes</span>
+              <ul id="sessionNotes" class="session-list">
+                <li>Import a problem to create your practice session.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="output-card run-history-card">
+            <span class="output-label">Run history</span>
+            <div id="runHistory" class="run-history-list">
+              <div class="empty-state">No runs yet. Test results will accumulate here.</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card coach-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Step 4</p>
+              <h2>AI coach</h2>
+            </div>
+            <button id="nextHintButton" class="ghost-button">Give next hint</button>
+          </div>
+
+          <div class="coach-controls">
+            <label class="field">
+              <span>Help level</span>
+              <input id="helpLevel" type="range" min="0" max="4" step="1" value="1" />
+            </label>
+            <div id="helpDescriptor" class="help-descriptor">
+              Light help: gentle nudges, no direct algorithm reveal.
+            </div>
+            <div class="help-pills">
+              <span class="pill">0 None</span>
+              <span class="pill">1 Light</span>
+              <span class="pill">2 Medium</span>
+              <span class="pill">3 Strong</span>
+              <span class="pill">4 Full</span>
+            </div>
+          </div>
+
+          <div class="coach-history-wrap">
+            <span class="output-label">Assistant panel</span>
+            <div id="coachHistory" class="coach-history">
+              <div class="coach-message">
+                Import a problem first. I'll keep hints aligned with the selected help level.
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+    </div>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

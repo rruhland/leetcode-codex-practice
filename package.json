@@ -1,0 +1,14 @@
+{
+  "name": "leetcode-codex-practice",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Prototype for a LeetCode practice workspace with Codex-style AI guidance.",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node src/tests/run.test.js"
+  },
+  "dependencies": {
+    "monaco-editor": "^0.55.1"
+  }
+}

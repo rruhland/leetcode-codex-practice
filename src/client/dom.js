@@ -1,0 +1,32 @@
+export function getElements() {
+  return {
+    query: document.getElementById("problemQuery"),
+    paste: document.getElementById("problemPaste"),
+    languageSelect: document.getElementById("languageSelect"),
+    importButton: document.getElementById("importButton"),
+    loadSampleButton: document.getElementById("loadSampleButton"),
+    importStatus: document.getElementById("importStatus"),
+    problemTitle: document.getElementById("problemTitle"),
+    problemBadge: document.getElementById("problemBadge"),
+    problemDifficulty: document.getElementById("problemDifficulty"),
+    problemTags: document.getElementById("problemTags"),
+    problemDescription: document.getElementById("problemDescription"),
+    editorHost: document.getElementById("editorHost"),
+    editorModeBadge: document.getElementById("editorModeBadge"),
+    editorStatus: document.getElementById("editorStatus"),
+    customTestLabel: document.getElementById("customTestLabel"),
+    customTestInput: document.getElementById("customTestInput"),
+    customTestExpected: document.getElementById("customTestExpected"),
+    addCustomTestButton: document.getElementById("addCustomTestButton"),
+    customTestList: document.getElementById("customTestList"),
+    resetCodeButton: document.getElementById("resetCodeButton"),
+    runTestsButton: document.getElementById("runTestsButton"),
+    testOutput: document.getElementById("testOutput"),
+    runHistory: document.getElementById("runHistory"),
+    sessionNotes: document.getElementById("sessionNotes"),
+    helpLevel: document.getElementById("helpLevel"),
+    helpDescriptor: document.getElementById("helpDescriptor"),
+    coachHistory: document.getElementById("coachHistory"),
+    nextHintButton: document.getElementById("nextHintButton")
+  };
+}
